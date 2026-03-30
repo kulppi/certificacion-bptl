@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Certificación Best Place to Live — ComunidadFeliz</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* === Reset & Base === */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cf-green: #4CBF8C;
+      --cf-green-text: #00A27F;
+      --cf-green-hover: #50D6A5;
+      --cf-green-light: #C6F7E1;
+      --cf-brand-text: #232942;
+      --cf-brand-text-2: #4C516D;
+      --cf-border: #C4C6CF;
+      --cf-bg-gray: #F4F4F4;
+      --cf-bg-white: #FFFFFF;
+      --cf-blue: #005FC5;
+      --cf-error: #DC4B5C;
+    }
+
+    body {
+      font-family: 'Montserrat', Helvetica, Arial, Roboto, sans-serif;
+      color: var(--cf-brand-text);
+      font-size: 14px;
+      line-height: 22px;
+      font-weight: 500;
+      letter-spacing: 0.25px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--cf-green-text); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    img { max-width: 100%; height: auto; }
+
+    /* === Layout === */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section {
+      padding: 80px 0;
+    }
+
+    .section--gray {
+      background: var(--cf-bg-gray);
+    }
+
+    /* === Header / Nav === */
+    .nav {
+      background: var(--cf-bg-white);
+      border-bottom: 1px solid var(--cf-border);
+      padding: 16px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .nav__logos {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .nav__logo {
+      font-weight: 700;
+      font-size: 20px;
+      line-height: 24px;
+      color: var(--cf-green-text);
+    }
+
+    .nav__logo--bptl {
+      color: var(--cf-brand-text);
+    }
+
+    .nav__divider {
+      width: 1px;
+      height: 24px;
+      background: var(--cf-border);
+    }
+
+    .nav__cta {
+      display: inline-block;
+      background: var(--cf-green);
+      color: #FAFAFA;
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 22px;
+      letter-spacing: 0.5px;
+      padding: 10px 24px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .nav__cta:hover {
+      background: var(--cf-green-hover);
+      text-decoration: none;
+    }
+
+    /* === Hero === */
+    .hero {
+      background: linear-gradient(135deg, #232942 0%, #3E3E51 100%);
+      color: #FAFAFA;
+      padding: 96px 0 80px;
+      text-align: center;
+    }
+
+    .hero__badge {
+      display: inline-block;
+      background: rgba(76, 191, 140, 0.15);
+      color: var(--cf-green);
+      font-weight: 600;
+      font-size: 12px;
+      line-height: 16px;
+      letter-spacing: 0.4px;
+      padding: 6px 16px;
+      border-radius: 20px;
+      margin-bottom: 24px;
+      border: 1px solid rgba(76, 191, 140, 0.3);
+    }
+
+    .hero h1 {
+      font-weight: 300;
+      font-size: 48px;
+      line-height: 56px;
+      letter-spacing: -0.5px;
+      margin-bottom: 24px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero h1 strong {
+      font-weight: 700;
+      color: var(--cf-green);
+    }
+
+    .hero__subtitle {
+      font-weight: 500;
+      font-size: 18px;
+      line-height: 28px;
+      letter-spacing: 0.15px;
+      color: #A9ACB9;
+      max-width: 620px;
+      margin: 0 auto 40px;
+    }
+
+    .hero__actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 22px;
+      letter-spacing: 0.5px;
+      padding: 14px 32px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .btn--primary {
+      background: var(--cf-green);
+      color: #FAFAFA;
+    }
+    .btn--primary:hover {
+      background: var(--cf-green-hover);
+      text-decoration: none;
+    }
+
+    .btn--outline {
+      background: transparent;
+      color: #FAFAFA;
+      border: 2px solid rgba(250, 250, 250, 0.3);
+    }
+    .btn--outline:hover {
+      border-color: #FAFAFA;
+      text-decoration: none;
+    }
+
+    /* === Stats === */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      padding: 48px 0;
+      text-align: center;
+    }
+
+    .stats__item {
+      padding: 24px;
+    }
+
+    .stats__number {
+      font-weight: 800;
+      font-size: 36px;
+      line-height: 44px;
+      color: var(--cf-green-text);
+      margin-bottom: 8px;
+    }
+
+    .stats__label {
+      font-weight: 500;
+      font-size: 14px;
+      line-height: 22px;
+      color: var(--cf-brand-text-2);
+    }
+
+    /* === Benefits === */
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-top: 48px;
+    }
+
+    .benefit-card {
+      background: var(--cf-bg-white);
+      border: 1px solid var(--cf-border);
+      border-radius: 12px;
+      padding: 32px;
+      transition: box-shadow 0.2s;
+    }
+
+    .benefit-card:hover {
+      box-shadow: 0 4px 20px rgba(35, 41, 66, 0.08);
+    }
+
+    .benefit-card__icon {
+      width: 48px;
+      height: 48px;
+      background: var(--cf-green-light);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      font-size: 24px;
+    }
+
+    .benefit-card h3 {
+      font-weight: 600;
+      font-size: 18px;
+      line-height: 24px;
+      letter-spacing: 0.15px;
+      margin-bottom: 12px;
+    }
+
+    .benefit-card p {
+      color: var(--cf-brand-text-2);
+      font-size: 14px;
+      line-height: 22px;
+    }
+
+    /* === Section Headers === */
+    .section__header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .section__eyebrow {
+      font-weight: 600;
+      font-size: 12px;
+      line-height: 16px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--cf-green-text);
+      margin-bottom: 12px;
+    }
+
+    .section__title {
+      font-weight: 400;
+      font-size: 36px;
+      line-height: 44px;
+      letter-spacing: 0.25px;
+      margin-bottom: 16px;
+    }
+
+    .section__subtitle {
+      font-weight: 500;
+      font-size: 16px;
+      line-height: 24px;
+      letter-spacing: 0.15px;
+      color: var(--cf-brand-text-2);
+    }
+
+    /* === Process / Steps === */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-top: 56px;
+      position: relative;
+    }
+
+    .step {
+      text-align: center;
+      position: relative;
+    }
+
+    .step__number {
+      width: 56px;
+      height: 56px;
+      background: var(--cf-green);
+      color: #FAFAFA;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 24px;
+      margin: 0 auto 20px;
+    }
+
+    .step h3 {
+      font-weight: 600;
+      font-size: 16px;
+      line-height: 24px;
+      letter-spacing: 0.15px;
+      margin-bottom: 8px;
+    }
+
+    .step p {
+      font-size: 14px;
+      line-height: 22px;
+      color: var(--cf-brand-text-2);
+    }
+
+    .step__connector {
+      position: absolute;
+      top: 28px;
+      left: calc(50% + 36px);
+      width: calc(100% - 72px);
+      height: 2px;
+      background: var(--cf-green-light);
+    }
+
+    .step:last-child .step__connector {
+      display: none;
+    }
+
+    /* === AI Badge === */
+    .ai-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .ai-section__content h2 {
+      font-weight: 400;
+      font-size: 36px;
+      line-height: 44px;
+      letter-spacing: 0.25px;
+      margin-bottom: 20px;
+    }
+
+    .ai-section__content p {
+      font-size: 16px;
+      line-height: 26px;
+      color: var(--cf-brand-text-2);
+      margin-bottom: 24px;
+    }
+
+    .ai-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .ai-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 14px;
+      line-height: 22px;
+    }
+
+    .ai-features__check {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      background: var(--cf-green-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--cf-green-text);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .ai-visual {
+      background: linear-gradient(135deg, #232942 0%, #3E3E51 100%);
+      border-radius: 16px;
+      padding: 48px;
+      text-align: center;
+      color: #FAFAFA;
+    }
+
+    .ai-visual__icon {
+      font-size: 64px;
+      margin-bottom: 24px;
+    }
+
+    .ai-visual h3 {
+      font-weight: 600;
+      font-size: 20px;
+      line-height: 28px;
+      margin-bottom: 12px;
+    }
+
+    .ai-visual p {
+      font-size: 14px;
+      line-height: 22px;
+      color: #A9ACB9;
+    }
+
+    /* === Pricing === */
+    .pricing-cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+      max-width: 800px;
+      margin: 48px auto 0;
+    }
+
+    .pricing-card {
+      background: var(--cf-bg-white);
+      border: 2px solid var(--cf-border);
+      border-radius: 16px;
+      padding: 40px 32px;
+      text-align: center;
+      transition: border-color 0.2s;
+    }
+
+    .pricing-card--featured {
+      border-color: var(--cf-green);
+      position: relative;
+    }
+
+    .pricing-card--featured::before {
+      content: 'Recomendado';
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--cf-green);
+      color: #FAFAFA;
+      font-weight: 600;
+      font-size: 12px;
+      line-height: 16px;
+      letter-spacing: 0.4px;
+      padding: 4px 16px;
+      border-radius: 12px;
+    }
+
+    .pricing-card__label {
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 22px;
+      color: var(--cf-brand-text-2);
+      margin-bottom: 12px;
+    }
+
+    .pricing-card__price {
+      font-weight: 800;
+      font-size: 48px;
+      line-height: 56px;
+      color: var(--cf-green-text);
+      margin-bottom: 4px;
+    }
+
+    .pricing-card__unit {
+      font-weight: 500;
+      font-size: 16px;
+      color: var(--cf-brand-text-2);
+    }
+
+    .pricing-card__period {
+      font-weight: 500;
+      font-size: 14px;
+      line-height: 22px;
+      color: var(--cf-brand-text-2);
+      margin-top: 4px;
+      margin-bottom: 24px;
+    }
+
+    .pricing-card__features {
+      list-style: none;
+      text-align: left;
+      margin-bottom: 32px;
+    }
+
+    .pricing-card__features li {
+      padding: 8px 0;
+      font-size: 14px;
+      line-height: 22px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid #EDEEF0;
+    }
+
+    .pricing-card__features li:last-child {
+      border-bottom: none;
+    }
+
+    .pricing-card__features li::before {
+      content: '✓';
+      color: var(--cf-green-text);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* === Form === */
+    .form-section {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .form-section__info h2 {
+      font-weight: 400;
+      font-size: 36px;
+      line-height: 44px;
+      letter-spacing: 0.25px;
+      margin-bottom: 16px;
+    }
+
+    .form-section__info p {
+      font-size: 16px;
+      line-height: 26px;
+      color: var(--cf-brand-text-2);
+      margin-bottom: 32px;
+    }
+
+    .form-section__contact-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      font-size: 14px;
+      line-height: 22px;
+    }
+
+    .form-section__contact-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--cf-green-light);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .form-card {
+      background: var(--cf-bg-white);
+      border: 1px solid var(--cf-border);
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: 0 4px 24px rgba(35, 41, 66, 0.06);
+    }
+
+    .form-card h3 {
+      font-weight: 600;
+      font-size: 20px;
+      line-height: 24px;
+      margin-bottom: 8px;
+    }
+
+    .form-card > p {
+      font-size: 14px;
+      line-height: 22px;
+      color: var(--cf-brand-text-2);
+      margin-bottom: 28px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group--full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 22px;
+      letter-spacing: 0.25px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 500;
+      font-size: 14px;
+      line-height: 22px;
+      letter-spacing: 0.25px;
+      padding: 12px 16px;
+      border: 1px solid var(--cf-border);
+      border-radius: 8px;
+      color: var(--cf-brand-text);
+      background: var(--cf-bg-white);
+      transition: border-color 0.2s;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--cf-blue);
+      box-shadow: 0 0 0 3px rgba(0, 95, 197, 0.1);
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: #A9ACB9;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .form-group select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='%23828599'%3E%3Cpath d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+      padding-right: 40px;
+    }
+
+    .form-submit {
+      margin-top: 28px;
+    }
+
+    .form-submit .btn {
+      width: 100%;
+      padding: 16px;
+      font-size: 16px;
+    }
+
+    .form-note {
+      font-size: 12px;
+      line-height: 16px;
+      letter-spacing: 0.4px;
+      color: #A9ACB9;
+      margin-top: 16px;
+      text-align: center;
+    }
+
+    /* === Footer === */
+    .footer {
+      background: #232942;
+      color: #A9ACB9;
+      padding: 48px 0 32px;
+    }
+
+    .footer .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .footer__brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer__logo {
+      font-weight: 700;
+      font-size: 18px;
+      color: #FAFAFA;
+    }
+
+    .footer__copy {
+      font-size: 12px;
+      line-height: 16px;
+      letter-spacing: 0.4px;
+    }
+
+    .footer__links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer__links a {
+      color: #A9ACB9;
+      font-size: 14px;
+      line-height: 22px;
+      transition: color 0.2s;
+    }
+
+    .footer__links a:hover {
+      color: #FAFAFA;
+      text-decoration: none;
+    }
+
+    /* === Responsive === */
+    @media (max-width: 900px) {
+      .hero h1 {
+        font-size: 36px;
+        line-height: 44px;
+      }
+
+      .benefits-grid,
+      .steps {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .step__connector {
+        display: none;
+      }
+
+      .ai-section,
+      .form-section {
+        grid-template-columns: 1fr;
+      }
+
+      .pricing-cards {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+      }
+
+      .stats {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero { padding: 64px 0 56px; }
+      .section { padding: 56px 0; }
+
+      .hero h1 {
+        font-size: 28px;
+        line-height: 36px;
+      }
+
+      .hero__subtitle {
+        font-size: 16px;
+        line-height: 24px;
+      }
+
+      .benefits-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .steps {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section__title {
+        font-size: 28px;
+        line-height: 36px;
+      }
+
+      .nav__cta { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav class="nav">
+    <div class="container">
+      <div class="nav__logos">
+        <span class="nav__logo">ComunidadFeliz</span>
+        <span class="nav__divider"></span>
+        <span class="nav__logo nav__logo--bptl">Best Place to Live</span>
+      </div>
+      <a href="#formulario" class="nav__cta">Certificar comunidad</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <span class="hero__badge">Nueva alianza</span>
+      <h1>Certificá la calidad de vida de <strong>tu edificio</strong></h1>
+      <p class="hero__subtitle">
+        ComunidadFeliz y Best Place to Live se unen para ofrecer la primera certificación de calidad residencial impulsada por inteligencia artificial.
+      </p>
+      <div class="hero__actions">
+        <a href="#formulario" class="btn btn--primary">Solicitar certificación</a>
+        <a href="#como-funciona" class="btn btn--outline">Ver cómo funciona</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="section">
+    <div class="container">
+      <div class="stats">
+        <div class="stats__item">
+          <div class="stats__number">+7.000</div>
+          <div class="stats__label">Comunidades en ComunidadFeliz</div>
+        </div>
+        <div class="stats__item">
+          <div class="stats__number">100%</div>
+          <div class="stats__label">Diagnóstico automatizado con IA</div>
+        </div>
+        <div class="stats__item">
+          <div class="stats__number">12 meses</div>
+          <div class="stats__label">Vigencia de la certificación</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits -->
+  <section class="section section--gray" id="beneficios">
+    <div class="container">
+      <div class="section__header">
+        <p class="section__eyebrow">Beneficios</p>
+        <h2 class="section__title">Por qué certificar tu edificio</h2>
+        <p class="section__subtitle">
+          Una certificación Best Place to Live acredita que tu comunidad cumple estándares de calidad y convivencia que hacen la diferencia.
+        </p>
+      </div>
+
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <div class="benefit-card__icon">📈</div>
+          <h3>Valorización del inmueble</h3>
+          <p>Un edificio certificado se diferencia en el mercado. La certificación funciona como un sello de confianza para quienes buscan comprar o arrendar.</p>
+        </div>
+
+        <div class="benefit-card">
+          <div class="benefit-card__icon">🤝</div>
+          <h3>Mejor convivencia</h3>
+          <p>El diagnóstico identifica puntos de mejora concretos en la convivencia, espacios comunes y gestión, impulsando una comunidad más armónica.</p>
+        </div>
+
+        <div class="benefit-card">
+          <div class="benefit-card__icon">🔍</div>
+          <h3>Transparencia en la gestión</h3>
+          <p>La certificación evalúa la calidad de la administración usando datos reales de ComunidadFeliz: morosidad, gastos comunes, mantenciones y más.</p>
+        </div>
+
+        <div class="benefit-card">
+          <div class="benefit-card__icon">📋</div>
+          <h3>Plan de mejora concreto</h3>
+          <p>Recibí un diagnóstico detallado con recomendaciones priorizadas para mejorar los aspectos que más impactan la calidad de vida.</p>
+        </div>
+
+        <div class="benefit-card">
+          <div class="benefit-card__icon">⚡</div>
+          <h3>Proceso rápido y simple</h3>
+          <p>Sin papeleo ni trámites largos. La certificación usa la información que ya está en ComunidadFeliz y encuestas automáticas a los vecinos.</p>
+        </div>
+
+        <div class="benefit-card">
+          <div class="benefit-card__icon">🏅</div>
+          <h3>Sello de calidad reconocido</h3>
+          <p>Best Place to Live es un estándar de calidad residencial que respalda a las comunidades que invierten en vivir mejor.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section" id="como-funciona">
+    <div class="container">
+      <div class="section__header">
+        <p class="section__eyebrow">Proceso</p>
+        <h2 class="section__title">Cómo funciona la certificación</h2>
+        <p class="section__subtitle">
+          Un proceso ágil y automatizado que aprovecha los datos de tu comunidad en ComunidadFeliz.
+        </p>
+      </div>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step__connector"></div>
+          <div class="step__number">1</div>
+          <h3>Solicitud</h3>
+          <p>Completá el formulario y activamos el proceso de certificación para tu comunidad.</p>
+        </div>
+        <div class="step">
+          <div class="step__connector"></div>
+          <div class="step__number">2</div>
+          <h3>Diagnóstico con IA</h3>
+          <p>Analizamos los datos de ComunidadFeliz y enviamos encuestas automáticas a los vecinos para evaluar la satisfacción.</p>
+        </div>
+        <div class="step">
+          <div class="step__connector"></div>
+          <div class="step__number">3</div>
+          <h3>Recomendaciones</h3>
+          <p>Recibís un informe con el diagnóstico completo y un plan de mejoras priorizadas para tu edificio.</p>
+        </div>
+        <div class="step">
+          <div class="step__number">4</div>
+          <h3>Certificación</h3>
+          <p>Si tu comunidad cumple los estándares, se entrega el sello Best Place to Live con vigencia de 12 meses.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI Section -->
+  <section class="section section--gray">
+    <div class="container">
+      <div class="ai-section">
+        <div class="ai-section__content">
+          <p class="section__eyebrow">Tecnología</p>
+          <h2>Validado por inteligencia artificial</h2>
+          <p>
+            El sistema de certificación utiliza IA para cruzar datos de gestión, encuestas de satisfacción y métricas de la comunidad, generando un diagnóstico objetivo y confiable.
+          </p>
+          <ul class="ai-features">
+            <li>
+              <span class="ai-features__check">✓</span>
+              <span><strong>Análisis automático</strong> de morosidad, gastos comunes, mantenciones y reservas de espacios</span>
+            </li>
+            <li>
+              <span class="ai-features__check">✓</span>
+              <span><strong>Encuestas inteligentes</strong> enviadas a los vecinos para medir satisfacción y convivencia</span>
+            </li>
+            <li>
+              <span class="ai-features__check">✓</span>
+              <span><strong>Diagnóstico objetivo</strong> basado en datos reales, sin sesgos ni evaluaciones subjetivas</span>
+            </li>
+            <li>
+              <span class="ai-features__check">✓</span>
+              <span><strong>Recomendaciones priorizadas</strong> con impacto estimado para cada mejora sugerida</span>
+            </li>
+          </ul>
+        </div>
+        <div class="ai-visual">
+          <div class="ai-visual__icon">🧠</div>
+          <h3>Motor de certificación IA</h3>
+          <p>Datos de ComunidadFeliz + encuestas de vecinos + análisis inteligente = diagnóstico confiable en días, no meses.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section class="section" id="precios">
+    <div class="container">
+      <div class="section__header">
+        <p class="section__eyebrow">Inversión</p>
+        <h2 class="section__title">Planes de certificación</h2>
+        <p class="section__subtitle">
+          Una inversión que se traduce en valorización del inmueble, mejor gestión y mayor calidad de vida para toda la comunidad.
+        </p>
+      </div>
+
+      <div class="pricing-cards">
+        <div class="pricing-card pricing-card--featured">
+          <div class="pricing-card__label">Primera certificación</div>
+          <div class="pricing-card__price">40 <span class="pricing-card__unit">UF</span></div>
+          <div class="pricing-card__period">Vigencia de 12 meses</div>
+          <ul class="pricing-card__features">
+            <li>Diagnóstico completo con IA</li>
+            <li>Encuestas automáticas a vecinos</li>
+            <li>Informe de recomendaciones</li>
+            <li>Sello Best Place to Live</li>
+            <li>Soporte durante el proceso</li>
+          </ul>
+          <a href="#formulario" class="btn btn--primary" style="width: 100%;">Solicitar certificación</a>
+        </div>
+
+        <div class="pricing-card">
+          <div class="pricing-card__label">Renovación anual</div>
+          <div class="pricing-card__price">20 <span class="pricing-card__unit">UF</span></div>
+          <div class="pricing-card__period">Cada 12 meses</div>
+          <ul class="pricing-card__features">
+            <li>Re-evaluación automatizada</li>
+            <li>Actualización de encuestas</li>
+            <li>Seguimiento de mejoras</li>
+            <li>Renovación del sello</li>
+            <li>Comparación con período anterior</li>
+          </ul>
+          <a href="#formulario" class="btn btn--primary" style="width: 100%; background: transparent; color: var(--cf-green-text); border: 2px solid var(--cf-green);">Consultar renovación</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Form -->
+  <section class="section section--gray" id="formulario">
+    <div class="container">
+      <div class="form-section">
+        <div class="form-section__info">
+          <p class="section__eyebrow">Contacto</p>
+          <h2>Certificá tu comunidad</h2>
+          <p>Completá el formulario y nuestro equipo se pondrá en contacto para iniciar el proceso de certificación.</p>
+
+          <div class="form-section__contact-item">
+            <span class="form-section__contact-icon">✉️</span>
+            <span>certificacion@comunidadfeliz.com</span>
+          </div>
+          <div class="form-section__contact-item">
+            <span class="form-section__contact-icon">📞</span>
+            <span>+56 2 2345 6789</span>
+          </div>
+          <div class="form-section__contact-item">
+            <span class="form-section__contact-icon">⏱️</span>
+            <span>Respuesta en menos de 48 horas hábiles</span>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <h3>Solicitar certificación</h3>
+          <p>Todos los campos marcados con * son obligatorios.</p>
+
+          <form id="certForm" onsubmit="handleSubmit(event)">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="nombre">Nombre *</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+              </div>
+
+              <div class="form-group">
+                <label for="apellido">Apellido *</label>
+                <input type="text" id="apellido" name="apellido" placeholder="Tu apellido" required>
+              </div>
+
+              <div class="form-group">
+                <label for="email">Correo electrónico *</label>
+                <input type="email" id="email" name="email" placeholder="tu@email.com" required>
+              </div>
+
+              <div class="form-group">
+                <label for="telefono">Teléfono *</label>
+                <input type="tel" id="telefono" name="telefono" placeholder="+56 9 1234 5678" required>
+              </div>
+
+              <div class="form-group">
+                <label for="comunidad">Nombre de la comunidad *</label>
+                <input type="text" id="comunidad" name="comunidad" placeholder="Edificio o condominio" required>
+              </div>
+
+              <div class="form-group">
+                <label for="unidades">Cantidad de unidades</label>
+                <select id="unidades" name="unidades">
+                  <option value="" disabled selected>Seleccionar</option>
+                  <option value="1-20">1 a 20 unidades</option>
+                  <option value="21-50">21 a 50 unidades</option>
+                  <option value="51-100">51 a 100 unidades</option>
+                  <option value="101-200">101 a 200 unidades</option>
+                  <option value="200+">Más de 200 unidades</option>
+                </select>
+              </div>
+
+              <div class="form-group form-group--full">
+                <label for="rol">Tu rol en la comunidad *</label>
+                <select id="rol" name="rol" required>
+                  <option value="" disabled selected>Seleccionar</option>
+                  <option value="administrador">Administrador/a</option>
+                  <option value="comite">Miembro del comité</option>
+                  <option value="copropietario">Copropietario/a</option>
+                  <option value="inmobiliaria">Inmobiliaria</option>
+                  <option value="otro">Otro</option>
+                </select>
+              </div>
+
+              <div class="form-group form-group--full">
+                <label for="mensaje">Mensaje (opcional)</label>
+                <textarea id="mensaje" name="mensaje" placeholder="Contanos si tenés alguna consulta o detalle adicional"></textarea>
+              </div>
+            </div>
+
+            <div class="form-submit">
+              <button type="submit" class="btn btn--primary">Enviar solicitud</button>
+            </div>
+
+            <p class="form-note">
+              Al enviar este formulario aceptás que nos contactemos para informarte sobre la certificación.
+              Tus datos se manejan de acuerdo a nuestra política de privacidad.
+            </p>
+          </form>
+
+          <!-- Success state -->
+          <div id="formSuccess" style="display: none; text-align: center; padding: 40px 0;">
+            <div style="font-size: 48px; margin-bottom: 16px;">✅</div>
+            <h3 style="margin-bottom: 8px;">Solicitud enviada</h3>
+            <p style="color: var(--cf-brand-text-2);">Nuestro equipo se pondrá en contacto en menos de 48 horas hábiles.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__brand">
+        <span class="footer__logo">ComunidadFeliz</span>
+        <span style="color: #4C516D;">×</span>
+        <span class="footer__logo">Best Place to Live</span>
+      </div>
+      <p class="footer__copy">© 2026 ComunidadFeliz. Todos los derechos reservados.</p>
+      <div class="footer__links">
+        <a href="#">Términos</a>
+        <a href="#">Privacidad</a>
+        <a href="#">Soporte</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Form handler
+    function handleSubmit(e) {
+      e.preventDefault();
+      const form = document.getElementById('certForm');
+      const success = document.getElementById('formSuccess');
+      form.style.display = 'none';
+      document.querySelector('.form-card h3').style.display = 'none';
+      document.querySelector('.form-card > p').style.display = 'none';
+      success.style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
